@@ -1,0 +1,15 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import './styles.css'
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
+import Products from './pages/Products'
+import Orders from './pages/Orders'
+import Cart from './pages/Cart'
+const PrivateRoute=({children})=>localStorage.getItem('token')?children:<Navigate to="/login"/>
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><Navbar/><Routes><Route path="/" element={<Home/>}/><Route path="/login" element={<Login/>}/><Route path="/registro" element={<Register/>}/><Route path="/carrito" element={<Cart/>}/><Route path="/dashboard" element={<PrivateRoute><Dashboard/></PrivateRoute>}/><Route path="/productos" element={<PrivateRoute><Products/></PrivateRoute>}/><Route path="/pedidos" element={<PrivateRoute><Orders/></PrivateRoute>}/></Routes></BrowserRouter></React.StrictMode>)
